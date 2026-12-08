@@ -10,6 +10,7 @@ namespace If_Statements
     {
         static void Main(string[] args)
         {
+          
             Console.WriteLine("5.1 Task 1 - The Magic Word");
             Console.WriteLine("----------------------------");
             Task1MagicWord();
@@ -17,17 +18,25 @@ namespace If_Statements
             Console.WriteLine("Press ENTER to finish");
             Console.ReadLine();
 
-            Console.WriteLine("5.1 Task 2 - How Old Are You?");
-            Console.WriteLine("-------------------------");
-            Task2HowOld();
+            Console.WriteLine("5.1 Task 2 - Will it Freeze?");
+            Console.WriteLine("----------------------------");
+            Task2WillItFreeze();
             Console.WriteLine();
             Console.WriteLine();
 
-            Console.WriteLine("5.1 Task 3 - Will it Freeze?");
+            Console.WriteLine("5.1 Task 3 - NOT");
             Console.WriteLine("----------------------------");
-            Task3WillItFreeze();
+            Task3Not();
             Console.WriteLine();
             Console.WriteLine();
+
+            Console.WriteLine("5.1 Task 4 - How Old Are You?");
+            Console.WriteLine("-------------------------");
+            Task4HowOld();
+            Console.WriteLine();
+            Console.WriteLine();
+
+            
 
            
         }
@@ -43,8 +52,40 @@ namespace If_Statements
                 Console.WriteLine("You're welcome.");
         }
 
-        // 5.1 Task 2 - How Old Are You?
-        public static void Task2HowOld()
+        // 5.1 Task 2 - Will it Freeze?
+        public static void Task2WillItFreeze()
+        {
+            int temperature;
+            Console.WriteLine("Please enter the freezing temperature of water: ");
+            int.TryParse(Console.ReadLine(), out temperature);
+            if (temperature == 0)   // Note, that this will be true even when the user enters invalid input.
+            {
+                Console.WriteLine("Ahh yes, 0 degrees Celsius is correct.");
+            }
+            if (temperature == 32)
+            {
+                Console.WriteLine("Ahh yes, 32 degrees Fahrenheit is correct.");
+            }
+            if (temperature == 273)
+            {
+                Console.WriteLine("Ahh yes, 273.2 degrees Kelvin to be precise is correct.");
+            }
+        }
+
+        // 5.1 Task 3 - Not
+        public static void Task3Not()
+        {
+            string homework;
+            Console.WriteLine("Have you completed your homework?");
+            homework = Console.ReadLine().ToLower();
+
+            if (homework.ToLower() != "yes")
+                Console.WriteLine("Please finish your homework.");
+
+        }
+
+        // 5.1 Task 4 - How Old Are You?
+        public static void Task4HowOld()
         {
             string name;
             int age;
@@ -73,25 +114,7 @@ namespace If_Statements
             }
         }
 
-        // 5.1 Task 3 - Will it Freeze?
-        public static void Task3WillItFreeze()
-        {
-            int temperature;
-            Console.WriteLine("Please enter the freezing temperature of water: ");
-            int.TryParse(Console.ReadLine(), out temperature);
-            if (temperature == 0)   // Note, that this will be true even when the user enters invalid input.
-            {
-                Console.WriteLine("Ahh yes, 0 degrees Celsius is correct.");
-            }
-            if (temperature == 32)
-            {
-                Console.WriteLine("Ahh yes, 32 degrees Fahrenheit is correct.");
-            }
-            if (temperature == 273)
-            {
-                Console.WriteLine("Ahh yes, 273.2 degrees Kelvin to be precise is correct.");
-            }
-        }
+        
 
         
     }
